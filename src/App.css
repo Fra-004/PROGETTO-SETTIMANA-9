@@ -101,3 +101,55 @@ body {
     width: 200px;
   }
 }
+
+
+
+/* footer */
+.netflix-footer {
+  background-color: #141414; /* Sfondo scuro stile Netflix */
+  color: #808080;
+  font-size: 0.85rem;
+}
+
+.social-icon {
+  color: #808080;
+  transition: color 0.2s ease;
+}
+
+.social-icon:hover {
+  color: #ffffff;
+}
+
+.footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: #808080;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  color: #b3b3b3;
+}
+
+.service-code-btn {
+  color: #808080;
+  border-color: #808080;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.75rem;
+  background-color: transparent;
+}
+
+.service-code-btn:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+  background-color: transparent;
+}
+
+.copyright-text {
+  font-size: 0.75rem;
+  color: #808080;
+}

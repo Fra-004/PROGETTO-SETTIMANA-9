@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import Header from "./components/header";
 import TvShowsHeader from "./components/tvshowHeader";
 import Gallery from "./components/film";
-import MyList from "./components/movieCard";
+import MyList from "./components/myCard";
+import Footer from './components/footer'
 import "./App.css";
 
 const getFavorites = () => {
@@ -61,6 +62,7 @@ function App() {
               <Gallery title="Star Wars" query="star wars" favorites={favorites} onToggleFavorite={toggleFavorite} />
             </>
           )}
+
         </>
       )}
 
@@ -72,7 +74,9 @@ function App() {
           onNavigate={setPage}
         />
       )}
+      <Footer/>
     </>
+
   );
 }
 
