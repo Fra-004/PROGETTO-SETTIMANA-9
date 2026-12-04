@@ -12,6 +12,11 @@ const Gallery = ({ title, query }) => {
 
   useEffect(() => {
     const fetchMovies = async () => {
+      // reset a ogni nuova ricerca
+      setIsLoading(true);
+      setError(null);
+      setMovies([]);
+
       try {
         const request = await fetch(omdbUrl({ s: query }));
 

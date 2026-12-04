@@ -1,22 +1,7 @@
-html, body{
+html,
+body {
   background-color: #141414;
 }
-
-
-
-.movie-poster {
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-
-.movie-poster:hover {
-  transform: scale(1.05);
-  position: relative;
-  z-index: 2;
-}
-
 
 .header-netflix {
   background-color: #221f1f;
@@ -43,12 +28,13 @@ html, body{
   color: #ffffff;
 }
 
+/* search */
 .search-netflix {
   background-color: #141414;
   color: #ffffff;
   border: 1px solid #555;
   border-radius: 2px;
-  width: 200px;
+  width: 100%; /* sul telefono occupa tutta la riga */
 }
 
 .search-netflix::placeholder {
@@ -60,4 +46,58 @@ html, body{
   color: #ffffff;
   border-color: #fff;
   box-shadow: none;
+}
+
+
+/* home */
+.gallery-title {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.movie-poster {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.2s;
+}
+
+/* telefono (sotto 576px) */
+@media (max-width: 575.98px) {
+  .netflix-logo {
+    font-size: 1.4rem;
+  }
+}
+
+/* telefono e tablet piccolo (sotto 768px): riga di locandine che scorre */
+@media (max-width: 767.98px) {
+  .gallery-row {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .gallery-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-col {
+    flex: 0 0 auto;
+    width: 42%;
+    scroll-snap-align: start;
+  }
+}
+
+/* tablet piccolo (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .gallery-col {
+    width: 30%;
+  }
+}
+
+/* da tablet in su (da 768px) */
+@media (min-width: 768px) {
+  .search-netflix {
+    width: 200px;
+  }
 }
