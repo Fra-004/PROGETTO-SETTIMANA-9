@@ -1,0 +1,63 @@
+html, body{
+  background-color: #141414;
+}
+
+
+
+.movie-poster {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.movie-poster:hover {
+  transform: scale(1.05);
+  position: relative;
+  z-index: 2;
+}
+
+
+.header-netflix {
+  background-color: #221f1f;
+}
+
+.netflix-logo {
+  color: #e50914;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  transform: scaleY(1.2);
+  display: inline-block;
+}
+
+.nav-link-netflix {
+  color: #b3b3b3;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.nav-link-netflix:hover,
+.nav-link-netflix.active {
+  color: #ffffff;
+}
+
+.search-netflix {
+  background-color: #141414;
+  color: #ffffff;
+  border: 1px solid #555;
+  border-radius: 2px;
+  width: 200px;
+}
+
+.search-netflix::placeholder {
+  color: #999;
+}
+
+.search-netflix:focus {
+  background-color: #141414;
+  color: #ffffff;
+  border-color: #fff;
+  box-shadow: none;
+}
