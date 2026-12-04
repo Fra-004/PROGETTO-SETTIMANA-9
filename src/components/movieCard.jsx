@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Container, Row, Col, Button } from "react-bootstrap";
 import { FaRegHeart } from "react-icons/fa";
-import MovieCard from "./movieCard";
 import CommentsModal from "./modaleCommenti";
 
 const MyList = ({ favorites, onToggleFavorite, onNavigate }) => {

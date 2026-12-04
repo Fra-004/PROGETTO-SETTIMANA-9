@@ -1,23 +1,47 @@
-import { FaHeart, FaRegHeart } from "react-icons/fa";
+import { useState } from "react";
+import { Container, Row, Col, Button } from "react-bootstrap";
+import { FaRegHeart } from "react-icons/fa";
+import CardFilm from "./cardFilm";
+import CommentsModal from "./modaleCommenti";
 
-const MovieCard = ({ movie, isFavorite, onToggleFavorite, onOpen }) => {
+const MyList = ({ favorites, onToggleFavorite, onNavigate }) => {
+  const [selectedMovieId, setSelectedMovieId] = useState(null);
+
   return (
-    <div className="poster-wrapper">
-      <img
-        src={movie.Poster}
-        alt={movie.Title}
-        className="w-100 movie-poster"
-        onClick={onOpen}
+    <Container fluid className="px-3 px-md-4 py-4">
+      <h2 className="text-white mb-4">My List</h2>
+
+      {favorites.length === 0 ? (
+        <div className="text-center text-secondary py-5">
+          <FaRegHeart className="display-4 mb-3" />
+
+          <p>Non hai ancora aggiunto film ai preferiti.</p>
+
+          <Button variant="danger" onClick={() => onNavigate("home")}>
+            Scopri i film
+          </Button>
+        </div>
+      ) : (
+        <Row className="g-2" xs={2} sm={3} md={4} lg={6}>
+          {favorites.map((movie) => (
+            <Col key={movie.imdbID}>
+              <CardFilm
+                movie={movie}
+                isFavorite={true}
+                onToggleFavorite={onToggleFavorite}
+                onOpen={() => setSelectedMovieId(movie.imdbID)}
+              />
+            </Col>
+          ))}
+        </Row>
+      )}
+
+      <CommentsModal
+        movieId={selectedMovieId}
+        onHide={() => setSelectedMovieId(null)}
       />
-      <button
-        className={`favorite-btn ${isFavorite ? "is-favorite" : ""}`}
-        onClick={() => onToggleFavorite(movie)}
-        aria-label={isFavorite ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti"}
-      >
-        {isFavorite ? <FaHeart /> : <FaRegHeart />}
-      </button>
-    </div>
+    </Container>
   );
 };
 
-export default MovieCard;
+export default MyList;

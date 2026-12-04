@@ -1,10 +1,10 @@
-
 import { useEffect, useState } from "react";
 import { Container, Row, Col, Spinner, Alert } from "react-bootstrap";
 import CommentsModal from "./modaleCommenti";
+import CardFilm from "./cardFilm";
 import { omdbUrl, checkOmdb } from "../config";
 
-const Gallery = ({ title, query }) => {
+const Gallery = ({ title, query, favorites, onToggleFavorite }) => {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -12,7 +12,6 @@ const Gallery = ({ title, query }) => {
 
   useEffect(() => {
     const fetchMovies = async () => {
-      // reset a ogni nuova ricerca
       setIsLoading(true);
       setError(null);
       setMovies([]);
@@ -25,8 +24,10 @@ const Gallery = ({ title, query }) => {
         }
 
         const data = checkOmdb(await request.json());
+        const moviePoster = data.Search.filter(
+          (movie) => movie.Poster !== "N/A"
+        );
 
-        const moviePoster = data.Search.filter((movie) => movie.Poster !== "N/A");
         setMovies(moviePoster.slice(0, 6));
       } catch (err) {
         setError(err.message);
@@ -53,11 +54,13 @@ const Gallery = ({ title, query }) => {
       <Row className="g-2" xs={2} sm={3} md={4} lg={6}>
         {movies.map((movie) => (
           <Col key={movie.imdbID}>
-            <img
-              src={movie.Poster}
-              alt={movie.Title}
-              className="w-100 movie-poster"
-              onClick={() => setSelectedMovieId(movie.imdbID)}
+            <CardFilm
+              movie={movie}
+              isFavorite={favorites.some(
+                (favorite) => favorite.imdbID === movie.imdbID
+              )}
+              onToggleFavorite={onToggleFavorite}
+              onOpen={() => setSelectedMovieId(movie.imdbID)}
             />
           </Col>
         ))}
